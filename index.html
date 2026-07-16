@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento Familiar VidaFlor · Controle financeiro com paz</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --cream:#FAF5F0; --surf:#FFFBF6; --alt:#F8EFE5;
+            --rose:#B8607A; --rose-l:#E8B0BE; --rose-d:#8C4760;
+            --coral:#E89472; --champ:#D9B872; --champ-d:#B8923A;
+            --ink:#2A1A22; --muted:#8A7079;
+            --line:rgba(60,28,36,.14); --line-soft:rgba(60,28,36,.07);
+            --sage:#7CB9A8; --ok:#6AA568;
+            --grad:linear-gradient(135deg,#E89472 0%,#B8607A 58%,#9477B8 100%);
+            --gold:linear-gradient(135deg,#E8C97E 0%,#D9B872 45%,#B8607A 110%);
+            --serif:"Fraunces",Georgia,serif;
+            --sans:"Nunito Sans",-apple-system,Segoe UI,sans-serif;
+            --w:800px;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        html{scroll-behavior:smooth;}
+        body{font-family:var(--sans);color:var(--ink);background:#E9DED4;line-height:1.5;-webkit-font-smoothing:antialiased;}
+
+        .eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--rose);font-weight:800;}
+        .wrap{max-width:var(--w);margin:0 auto;padding:0 20px;}
+        .brandline{height:6px;background:var(--grad);width:100%;}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+            font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.4px;
+            color:#fff;background:var(--grad);border:none;border-radius:999px;padding:16px 34px;
+            cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;
+            box-shadow:0 8px 24px rgba(184,96,122,.35);}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(184,96,122,.45);}
+        .btn.full{width:100%;text-align:center;display:flex;max-width:420px;margin:0 auto;}
+        .btn [data-lucide]{stroke-width:2.5px;flex:none;width:18px;height:18px;}
+
+        nav{position:sticky;top:0;z-index:100;background:rgba(42,26,34,.96);backdrop-filter:blur(10px);
+            padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+        nav .logo{font-family:var(--serif);font-size:18px;font-weight:500;color:#FBEFE6;letter-spacing:-.3px;white-space:nowrap;}
+        nav .logo em{font-style:italic;color:var(--rose-l);}
+        nav .nav-cta{font-size:13px;padding:10px 20px;}
+
+        .hero{background:var(--surf);text-align:center;padding:72px 20px 56px;position:relative;overflow:hidden;}
+        .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#FFF5F0 0%,var(--surf) 100%);pointer-events:none;}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--alt);border:1px solid var(--rose-l);
+            border-radius:999px;padding:6px 16px;font-size:12px;font-weight:800;letter-spacing:1.5px;
+            text-transform:uppercase;color:var(--rose-d);margin-bottom:24px;position:relative;}
+        .hero-badge [data-lucide]{width:13px;height:13px;stroke-width:2.5px;color:var(--rose-d);}
+        .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,58px);line-height:1.08;
+            letter-spacing:-1.5px;margin-bottom:20px;position:relative;}
+        .hero h1 em{font-style:italic;color:var(--rose);}
+        .hero .sub{font-size:clamp(15px,2vw,17px);color:var(--muted);max-width:560px;margin:0 auto 36px;line-height:1.65;position:relative;}
+        .hero-proof{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;position:relative;margin-bottom:36px;}
+        .hero-proof .stat{text-align:center;}
+        .hero-proof .stat .n{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--rose-d);}
+        .hero-proof .stat .l{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:2px;}
+
+        .section{padding:64px 20px;}
+        .section-head{text-align:center;margin-bottom:36px;}
+        .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4vw,36px);margin-top:8px;letter-spacing:-.5px;}
+        .section-head p{font-size:14px;color:var(--muted);margin-top:8px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+        .pain{background:var(--cream);}
+        .pain .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px;}
+        .pain-card{background:var(--surf);border:1px solid var(--line-soft);border-radius:14px;padding:20px;text-align:center;transition:transform .2s ease,box-shadow .2s ease;}
+        .pain-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(42,26,34,.08);}
+        .pain-card .ic{margin-bottom:12px;display:flex;justify-content:center;}
+        .pain-card .ic [data-lucide]{width:34px;height:34px;stroke-width:1.7px;}
+        .pain-card h4{font-family:var(--serif);font-weight:600;font-size:16px;margin-bottom:6px;}
+        .pain-card p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+        .how{background:var(--surf);}
+        .steps{display:flex;flex-direction:column;gap:20px;max-width:550px;margin:0 auto;}
+        .step{display:flex;gap:18px;align-items:flex-start;}
+        .step-num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;font-family:var(--serif);}
+        .step-text h4{font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:4px;}
+        .step-text p{font-size:13.5px;color:var(--muted);line-height:1.55;}
+
+        .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px;}
+        .fcard{background:var(--surf);border:1px solid var(--line-soft);border-radius:16px;padding:22px;text-align:center;transition:transform .2s ease,box-shadow .2s ease;}
+        .fcard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(42,26,34,.08);}
+        .fcard .fc-icon{margin-bottom:12px;}
+        .fcard .fc-icon [data-lucide]{width:32px;height:32px;stroke-width:1.8px;}
+        .fcard h4{font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:6px;}
+        .fcard p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+        .offer{background:var(--ink);color:#FBEFE6;position:relative;overflow:hidden;}
+        .offer::before{content:"";position:absolute;right:-80px;top:-80px;width:400px;height:400px;
+            background:var(--grad);border-radius:50%;opacity:.18;filter:blur(50px);pointer-events:none;}
+        .offer::after{content:"";position:absolute;left:-60px;bottom:-60px;width:300px;height:300px;
+            background:var(--gold);border-radius:50%;opacity:.12;filter:blur(40px);pointer-events:none;}
+        .offer .inner{position:relative;max-width:600px;margin:0 auto;text-align:center;}
+        .offer .eyebrow{color:#F4C9A8;}
+        .offer h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,44px);margin:12px 0 14px;letter-spacing:-.5px;line-height:1.1;}
+        .offer h2 em{font-style:italic;color:#F0B89B;}
+        .offer .desc{font-size:14.5px;color:#C8B8B0;max-width:440px;margin:0 auto 30px;line-height:1.65;}
+        .offer .price-block{margin-bottom:28px;}
+        .offer .price-block .from{font-size:14px;color:#8A7A72;text-decoration:line-through;margin-bottom:4px;}
+        .offer .price-block .price{font-family:var(--serif);font-size:56px;font-weight:600;color:#D9B872;line-height:1;}
+        .offer .price-block .sub{font-size:12px;color:#A89890;margin-top:6px;}
+        .offer .includes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px;}
+        .offer .includes .tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:700;color:#E8D8D0;display:flex;align-items:center;gap:6px;}
+        .offer .includes .tag [data-lucide]{width:14px;height:14px;stroke-width:2px;color:var(--ok);}
+
+        .guarantee{background:var(--surf);}
+        .guarantee .inner{max-width:600px;margin:0 auto;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;}
+        .guarantee .g-icon [data-lucide]{width:52px;height:52px;stroke-width:1.5px;color:var(--ok);flex:none;}
+        .guarantee .g-text h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:8px;}
+        .guarantee .g-text p{font-size:14px;color:var(--muted);line-height:1.65;}
+        .guarantee .g-text strong{color:var(--ink);}
+
+        .testimonials{background:var(--cream);}
+        .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:var(--w);margin:0 auto;}
+        .tcard{background:var(--surf);border:1px solid var(--line-soft);border-radius:16px;padding:22px;}
+        .tcard .stars{display:flex;gap:3px;margin-bottom:10px;}
+        .tcard .stars [data-lucide]{width:14px;height:14px;stroke-width:2px;color:var(--champ);fill:var(--champ);}
+        .tcard .quote{font-size:13.5px;color:var(--ink);line-height:1.65;font-style:italic;margin-bottom:14px;}
+        .tcard .author{display:flex;align-items:center;gap:10px;}
+        .tcard .author .av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex:none;}
+        .tcard .author .nm{font-weight:800;font-size:13px;}
+        .tcard .author .loc{font-size:11.5px;color:var(--muted);}
+
+        .faq{background:var(--surf);}
+        .faq-list{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+        .faq-item{background:var(--alt);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;}
+        .faq-item summary{padding:16px 20px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+        .faq-item summary::-webkit-details-marker{display:none;}
+        .faq-item summary .faq-arrow{flex:none;transition:transform .2s;color:var(--rose);}
+        .faq-item summary .faq-arrow [data-lucide]{width:18px;height:18px;stroke-width:2.5px;}
+        .faq-item[open] summary .faq-arrow{transform:rotate(45deg);}
+        .faq-item .ans{padding:0 20px 16px;font-size:13.5px;color:var(--muted);line-height:1.65;}
+
+        .final-cta{background:var(--cream);text-align:center;}
+        .final-cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,40px);margin:12px 0 14px;letter-spacing:-.5px;line-height:1.1;}
+        .final-cta h2 em{font-style:italic;color:var(--rose);}
+        .final-cta p{font-size:15px;color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.65;}
+        .final-cta .methods{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+        .final-cta .methods .m{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px;}
+        .final-cta .methods .m [data-lucide]{width:14px;height:14px;stroke-width:2px;color:var(--muted);}
+
+        footer{background:var(--ink);color:#8A7A72;text-align:center;padding:28px 20px;font-size:12px;}
+        footer .logo{font-family:var(--serif);font-size:20px;color:#FBEFE6;margin-bottom:8px;}
+        footer .logo em{font-style:italic;color:var(--rose-l);}
+
+        @media(max-width:600px){
+            .hero{padding:52px 16px 40px;}
+            .hero-ctas .btn{width:100%;}
+            .guarantee .inner{flex-direction:column;align-items:center;text-align:center;}
+            .test-grid{grid-template-columns:1fr;}
+            nav .logo{font-size:16px;}
+            .offer .price-block .price{font-size:44px;}
+        }
+
+        /* Modal de checkout */
+        .co-overlay{position:fixed;inset:0;background:rgba(42,26,34,.65);backdrop-filter:blur(6px);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;}
+        .co-overlay.co-visible{display:flex;}
+        .co-modal{background:var(--surf);border-radius:22px;width:100%;max-width:420px;position:relative;overflow:hidden;max-height:92vh;overflow-y:auto;box-shadow:0 32px 80px rgba(42,26,34,.4);}
+        .co-close{position:absolute;top:12px;right:12px;background:rgba(42,26,34,.08);border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:10;transition:background .15s;}
+        .co-close:hover{background:rgba(42,26,34,.15);}
+        .co-header{padding:24px 24px 18px;background:linear-gradient(135deg,#FBF3E4,#F7E6EC);}
+        .co-tag{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-d);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+        .co-step-title{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.3px;color:var(--ink);}
+        .co-step-price{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--rose-d);line-height:1.1;margin-top:4px;}
+        .co-step-price .from{font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:line-through;margin-right:6px;}
+        .co-launch-label{font-size:11px;color:var(--ok);font-weight:700;margin-top:2px;letter-spacing:.3px;}
+        .co-body{padding:20px 24px 26px;}
+        .co-lead-text{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:18px;}
+        .co-field{margin-bottom:14px;display:flex;flex-direction:column;gap:5px;}
+        .co-field label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);}
+        .co-field input{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--sans);font-size:15px;color:var(--ink);background:#fff;outline:none;transition:border-color .15s;}
+        .co-field input:focus{border-color:var(--rose-l);}
+        .co-qr-wrap{display:flex;justify-content:center;margin:4px 0 14px;}
+        .co-qr-wrap img{border-radius:14px;border:2px solid var(--line-soft);display:block;}
+        .co-pix-row{display:flex;gap:8px;align-items:stretch;margin-bottom:6px;}
+        .co-pix-url{font-size:10.5px;color:var(--muted);word-break:break-all;flex:1;text-decoration:none;border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;background:var(--alt);display:block;line-height:1.4;}
+        .co-copy-btn{flex:none;background:var(--ink);color:#FBEFE6;border:none;border-radius:8px;padding:0 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity .15s;}
+        .co-copy-btn:hover{opacity:.85;}
+        .co-pix-hint{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:16px;line-height:1.5;}
+        .co-timer{margin:16px 0 14px;}
+        .co-timer-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;text-align:center;}
+        .co-progress-bar{height:8px;background:var(--alt);border-radius:4px;overflow:hidden;margin-bottom:6px;}
+        .co-progress-fill{height:100%;background:var(--grad);border-radius:4px;width:0%;transition:width .9s linear;}
+        .co-timer-seconds{font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;}
+        #co-paid-btn:disabled{opacity:.38;cursor:not-allowed;pointer-events:none;}
+        .co-confirm{padding:36px 24px 40px;text-align:center;}
+        .co-confirm-icon{margin-bottom:16px;}
+        .co-confirm h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:12px;letter-spacing:-.3px;line-height:1.2;}
+        .co-confirm p{font-size:14px;color:var(--muted);line-height:1.65;}
+        .co-confirm .co-timing{margin-top:8px;font-size:13px;}
+        .co-divider{height:1px;background:var(--line-soft);margin:0 0 18px;}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Vida<em>Flor</em> · <span style="font-family:var(--sans);font-size:13px;color:#A89880;font-weight:600;">Com Propósito</span></div>
+        <button class="btn nav-cta" onclick="openCheckout()">Quero começar</button>
+    </nav>
+
+    <div class="brandline"></div>
+
+    <section class="hero">
+        <div class="wrap">
+            <div class="hero-badge">
+                <i data-lucide="wallet"></i>
+                Orçamento Familiar · acesso imediato
+            </div>
+            <h1>Pare de ter medo<br>de abrir o app <em>do banco.</em></h1>
+            <p class="sub">O Orçamento Familiar VidaFlor é o talismã que transforma culpa em controle. Um PWA simples, visual e acolhedor — para você finalmente saber para onde vai cada real e dormir tranquila sabendo que sua família está protegida.</p>
+            <div class="hero-proof">
+                <div class="stat"><div class="n">100%</div><div class="l">no navegador</div></div>
+                <div class="stat"><div class="n">offline</div><div class="l">sem internet</div></div>
+                <div class="stat"><div class="n">7 dias</div><div class="l">de garantia</div></div>
+            </div>
+            <button class="btn" onclick="openCheckout()" style="font-size:16px;padding:18px 40px;">
+                <i data-lucide="arrow-right"></i>
+                Quero controlar minhas finanças
+            </button>
+        </div>
+    </section>
+
+    <section class="pain section">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">isso dói em você também?</div>
+                <h2>A culpa financeira não é sua — mas a solução pode ser</h2>
+            </div>
+            <div class="grid">
+                <div class="pain-card">
+                    <div class="ic"><i data-lucide="alert-circle" style="color:var(--coral);"></i></div>
+                    <h4>Você trabalha o mês inteiro e o dinheiro some antes do dia 20</h4>
+                    <p>Não é falta de esforço. É falta de um sistema que funcione do seu jeito, sem fórmulas complicadas.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="ic"><i data-lucide="credit-card" style="color:var(--rose-d);"></i></div>
+                    <h4>A fatura do cartão chega e você prende a respiração</h4>
+                    <p>O medo da bola de neve tira o sono. Você merece abrir o aplicativo do banco com paz, não com pânico.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="ic"><i data-lucide="heart-handshake" style="color:var(--muted);"></i></div>
+                    <h4>A culpa de não estar protegendo sua família dói mais que a falta de dinheiro</h4>
+                    <p>Você quer ser a pessoa que cuida, provê e dá segurança. Esse desejo é real — e está mais perto do que parece.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="ic"><i data-lucide="file-question" style="color:var(--champ-d);"></i></div>
+                    <h4>Planilhas complicadas e apps que julgam seus erros</h4>
+                    <p>Você já tentou de tudo. Mas o que você precisa não é de mais complexidade — é de acolhimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how section">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">simples assim</div>
+                <h2>Três passos para o controle</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">
+                        <h4>Defina suas metas</h4>
+                        <p>Quanto você quer gastar em cada categoria? O VidaFlor te ajuda a decidir com clareza — sem julgamento, só direção.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">
+                        <h4>Registre com leveza</h4>
+                        <p>Uma interface que abraça, não assusta. Veja as barrinhas coloridas te mostrando exatamente como está o mês.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">
+                        <h4>Celebre suas conquistas</h4>
+                        <p>A cada meta batida, uma vitória registrada. No fim do mês, a Reflexão te ajuda a aprender — sem culpa, só crescimento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background:var(--cream);">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">o que você vai ter</div>
+                <h2>Ferramentas que viram paz de espírito</h2>
+            </div>
+            <div class="features-grid">
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="bar-chart-3" style="color:var(--ok);"></i></div>
+                    <h4>Barras de progresso</h4>
+                    <p>Veja visualmente quanto já gastou em cada categoria. O verde acalma, o rosa alerta com carinho.</p>
+                </div>
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="credit-card" style="color:var(--rose-d);"></i></div>
+                    <h4>Controle de cartões</h4>
+                    <p>Cadastre suas faturas por data de fechamento. Nunca mais seja surpreendida no fim do mês.</p>
+                </div>
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="target" style="color:var(--champ-d);"></i></div>
+                    <h4>Metas personalizadas</h4>
+                    <p>Defina quanto quer gastar em moradia, alimentação, lazer. O VidaFlor te guia com gentileza.</p>
+                </div>
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="trophy" style="color:var(--coral);"></i></div>
+                    <h4>Conquistas familiares</h4>
+                    <p>Registre dívidas quitadas, economias realizadas. O troféu do seu novo eu financeiro.</p>
+                </div>
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="book-open" style="color:var(--sage);"></i></div>
+                    <h4>Reflexão Mensal</h4>
+                    <p>O que funcionou? O que pode melhorar? Um ritual de aprendizado, não de julgamento.</p>
+                </div>
+                <div class="fcard">
+                    <div class="fc-icon"><i data-lucide="smartphone" style="color:var(--muted);"></i></div>
+                    <h4>PWA — funciona como app</h4>
+                    <p>Instale na tela inicial do celular. Use offline. Sem baixar nada da loja. Sem complicação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer section">
+        <div class="inner">
+            <div class="eyebrow">oferta de lançamento</div>
+            <h2>Orçamento Familiar <em>VidaFlor</em></h2>
+            <p class="desc">O PWA que acaba com a ansiedade financeira. Acesso imediato, uso vitalício — sem mensalidade, sem assinatura.</p>
+            <div class="includes">
+                <span class="tag"><i data-lucide="check-circle"></i> Controle de despesas</span>
+                <span class="tag"><i data-lucide="check-circle"></i> Gestão de cartões</span>
+                <span class="tag"><i data-lucide="check-circle"></i> Metas e conquistas</span>
+                <span class="tag"><i data-lucide="check-circle"></i> Reflexão mensal</span>
+                <span class="tag"><i data-lucide="check-circle"></i> Acesso vitalício</span>
+                <span class="tag"><i data-lucide="check-circle"></i> Funciona offline</span>
+            </div>
+            <div class="price-block">
+                <div class="from">De R$ 47,00</div>
+                <div class="price">R$ 34<span style="font-size:22px;vertical-align:super;">,90</span></div>
+                <div class="sub">pagamento único · acesso imediato · 7 dias de garantia</div>
+            </div>
+            <button class="btn" onclick="openCheckout()" style="font-size:16px;padding:18px 44px;">
+                <i data-lucide="wallet"></i>
+                Quero assumir o controle agora
+            </button>
+        </div>
+    </section>
+
+    <section class="guarantee section">
+        <div class="inner">
+            <div class="g-icon"><i data-lucide="shield-check"></i></div>
+            <div class="g-text">
+                <h3>7 dias de garantia — o risco é todo nosso</h3>
+                <p>Se em até 7 dias você sentir que o Orçamento Familiar não trouxe mais paz para sua vida financeira, <strong>basta pedir o reembolso</strong> e devolvemos 100% do valor. Sem perguntas, sem burocracia. Porque nossa intenção é te servir, não te prender.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials section">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">quem já floresceu</div>
+                <h2>Famílias que recuperaram o controle</h2>
+            </div>
+            <div class="test-grid">
+                <div class="tcard">
+                    <div class="stars">
+                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                    </div>
+                    <p class="quote">"O orçamento familiar é simples e funciona. Meu marido finalmente consegue acompanhar as finanças sem ter que entender fórmulas. A gente fechou o mês no azul pela primeira vez em anos."</p>
+                    <div class="author">
+                        <div class="av">C</div>
+                        <div><div class="nm">Camila F.</div><div class="loc">Belo Horizonte · empreendedora</div></div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="stars">
+                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                    </div>
+                    <p class="quote">"A barra de progresso me salvou. Agora eu vejo exatamente quanto já gastei em cada categoria e não passo mais sufoco na hora de pagar as contas."</p>
+                    <div class="author">
+                        <div class="av">J</div>
+                        <div><div class="nm">Juliana M.</div><div class="loc">São Paulo · mãe de 3</div></div>
+                    </div>
+                </div>
+                <div class="tcard">
+                    <div class="stars">
+                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                    </div>
+                    <p class="quote">"O controle dos cartões mudou a minha vida. Antes eu tinha medo da fatura. Agora eu sei exatamente quando fecha e quanto vem."</p>
+                    <div class="author">
+                        <div class="av">R</div>
+                        <div><div class="nm">Renata S.</div><div class="loc">Curitiba · professora</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq section">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">dúvidas frequentes</div>
+                <h2>Perguntas respondidas</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Como recebo o acesso após a compra? <span class="faq-arrow"><i data-lucide="plus"></i></span></summary>
+                    <p class="ans">Após a confirmação do pagamento, você receberá o link de acesso diretamente no WhatsApp informado, normalmente em até 30 minutos. O acesso é vitalício.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Precisa instalar algum programa? <span class="faq-arrow"><i data-lucide="plus"></i></span></summary>
+                    <p class="ans">Não. O Orçamento Familiar funciona direto no navegador do seu celular ou computador. Você pode até "instalar" na tela inicial como um app, sem loja de aplicativos.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Funciona offline? <span class="faq-arrow"><i data-lucide="plus"></i></span></summary>
+                    <p class="ans">Sim! Depois do primeiro acesso, você pode usar o Orçamento Familiar mesmo sem internet. Os dados ficam salvos no seu dispositivo.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Posso imprimir o orçamento? <span class="faq-arrow"><i data-lucide="plus"></i></span></summary>
+                    <p class="ans">Sim, o PWA tem botão de impressão para você gerar PDF ou imprimir diretamente do navegador.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>E se eu não gostar? <span class="faq-arrow"><i data-lucide="plus"></i></span></summary>
+                    <p class="ans">Você tem 7 dias corridos para pedir reembolso total. Sem perguntas, sem burocracia.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta section">
+        <div class="wrap">
+            <div class="eyebrow">pronta para florescer?</div>
+            <h2>Sua vida financeira pode <em>florescer</em> hoje.</h2>
+            <p>Sem pressa e sem cobrança. Quando você decidir assumir o controle, o Orçamento Familiar VidaFlor estará aqui — pronto pra te acolher.</p>
+            <button class="btn" onclick="openCheckout()" style="font-size:16px;padding:18px 44px;">
+                <i data-lucide="flower-2"></i>
+                Quero começar agora
+            </button>
+            <div class="methods">
+                <span class="m"><i data-lucide="zap"></i> PIX Nubank</span>
+                <span class="m"><i data-lucide="message-circle"></i> Entrega via WhatsApp</span>
+                <span class="m"><i data-lucide="shield-check" style="color:var(--ok);"></i> 7 dias de garantia</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">Vida<em>Flor</em></div>
+        <p>VidaFlor · Com Propósito — organização para uma vida que floresce.</p>
+        <p style="margin-top:8px;">© 2025 VidaFlor · Todos os direitos reservados</p>
+    </footer>
+
+    <!-- Modal de checkout -->
+    <div id="checkout-overlay" class="co-overlay">
+        <div class="co-modal">
+            <button class="co-close" onclick="closeCheckout()" aria-label="Fechar">
+                <i data-lucide="x" style="width:18px;height:18px;"></i>
+            </button>
+
+            <!-- Passo 1: lead -->
+            <div id="co-step1" class="co-step">
+                <div class="co-header">
+                    <div class="co-tag"><i data-lucide="flower-2" style="width:12px;height:12px;"></i> VidaFlor</div>
+                    <div class="co-step-title">Orçamento Familiar</div>
+                    <div class="co-step-price">
+                        <span class="from">R$ 47,00</span>
+                        R$ 34,90
+                    </div>
+                    <div class="co-launch-label">Preço de lançamento</div>
+                </div>
+                <div class="co-body">
+                    <p class="co-lead-text">Deixe seu nome e WhatsApp para receber o acesso assim que o pagamento for confirmado.</p>
+                    <form id="co-form" onsubmit="handleLeadSubmit(event)">
+                        <div class="co-field">
+                            <label for="co-nome">Nome</label>
+                            <input type="text" id="co-nome" placeholder="Seu nome" required autocomplete="given-name">
+                        </div>
+                        <div class="co-field">
+                            <label for="co-whatsapp">WhatsApp</label>
+                            <input type="tel" id="co-whatsapp" placeholder="(00) 00000-0000" required autocomplete="tel">
+                        </div>
+                        <button type="submit" class="btn full" style="margin-top:6px;">
+                            <i data-lucide="arrow-right" style="width:16px;height:16px;stroke-width:2.5px;"></i>
+                            Continuar para o pagamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Passo 2: Pix -->
+            <div id="co-step2" class="co-step" hidden>
+                <div class="co-header">
+                    <div class="co-tag">pagamento</div>
+                    <div class="co-step-title">Orçamento Familiar</div>
+                    <div class="co-step-price">R$ 34,90</div>
+                </div>
+                <div class="co-body">
+                    <div id="co-qr-section">
+                        <div class="co-qr-wrap">
+                            <img id="co-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126580014BR.GOV.BCB.PIX0136dd83dc6c-40c5-445e-989d-218cf3e58a5c520400005303986540534.905802BR592566.628.852 JAQUELINE MIRA6009SAO PAULO61080540900062250521ibKjz506A1UkA49a4cg5i63048A0C&color=2A1A22&bgcolor=FBF3E4&margin=8" alt="QR Code PIX">
+                        </div>
+                        <div class="co-pix-row">
+                            <span class="co-pix-url">00020126580014BR.GOV.BCB.PIX0136dd83dc6c-40c5-445e-989d-218cf3e58a5c520400005303986540534.905802BR592566.628.852 JAQUELINE MIRA6009SAO PAULO61080540900062250521ibKjz506A1UkA49a4cg5i63048A0C</span>
+                            <button class="co-copy-btn" onclick="copyPix()">Copiar PIX</button>
+                        </div>
+                        <p class="co-pix-hint">Escaneie o QR Code ou copie o código PIX acima</p>
+                        <div class="co-divider"></div>
+                        <div class="co-timer">
+                            <div class="co-timer-label">Preparando sua confirmação…</div>
+                            <div class="co-progress-bar"><div id="co-progress-fill" class="co-progress-fill"></div></div>
+                            <div class="co-timer-seconds" id="co-timer-seconds"></div>
+                        </div>
+                        <button id="co-paid-btn" class="btn full" disabled onclick="confirmPayment()">Já efetuei o pagamento</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passo 3: confirmação -->
+            <div id="co-step3" class="co-step" hidden>
+                <div class="co-confirm">
+                    <div class="co-confirm-icon">
+                        <i data-lucide="check-circle-2" style="width:52px;height:52px;color:var(--ok);"></i>
+                    </div>
+                    <h3>Pagamento em verificação</h3>
+                    <p>Assim que identificarmos seu pagamento, enviaremos o acesso no <strong>WhatsApp</strong> informado.</p>
+                    <p class="co-timing">Normalmente em até <strong>30 minutos</strong>.</p>
+                    <button onclick="closeCheckout()" class="btn full" style="margin-top:24px;background:var(--gold);color:var(--ink);">Entendido, obrigada!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let _timer = null;
+        const PIX_CODE = '00020126580014BR.GOV.BCB.PIX0136dd83dc6c-40c5-445e-989d-218cf3e58a5c520400005303986540534.905802BR592566.628.852 JAQUELINE MIRA6009SAO PAULO61080540900062250521ibKjz506A1UkA49a4cg5i63048A0C';
+        const SEU_WHATSAPP = '55984461641'; // Ajuste se necessário
+
+        function openCheckout() {
+            const overlay = document.getElementById('checkout-overlay');
+            overlay.classList.add('co-visible');
+            document.body.style.overflow = 'hidden';
+            showStep(1);
+            document.getElementById('co-form').reset();
+            clearTimer();
+            lucide.createIcons();
+        }
+
+        function closeCheckout() {
+            const overlay = document.getElementById('checkout-overlay');
+            overlay.classList.remove('co-visible');
+            document.body.style.overflow = '';
+            clearTimer();
+        }
+
+        // Fecha ao clicar FORA do modal (no overlay escuro)
+        document.getElementById('checkout-overlay').addEventListener('click', function(e) {
+            if (e.target === e.currentTarget) {
+                closeCheckout();
+            }
+        });
+
+        // Impede que cliques dentro do modal fechem
+        document.querySelector('.co-modal').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        function showStep(n) {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('co-step' + i).hidden = (i !== n);
+            }
+        }
+
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            showStep(2);
+            const fill = document.getElementById('co-progress-fill');
+            const secLbl = document.getElementById('co-timer-seconds');
+            let elapsed = 0;
+            const total = 30;
+            secLbl.textContent = 'Aguarde ' + total + 's';
+            _timer = setInterval(() => {
+                elapsed++;
+                const pct = (elapsed / total) * 100;
+                fill.style.width = pct + '%';
+                const remaining = total - elapsed;
+                if (remaining > 0) {
+                    secLbl.textContent = 'Aguarde ' + remaining + 's';
+                } else {
+                    secLbl.textContent = '';
+                    clearTimer();
+                    document.getElementById('co-paid-btn').disabled = false;
+                    document.querySelector('.co-timer-label').textContent = '✓ Pode prosseguir';
+                }
+            }, 1000);
+            lucide.createIcons();
+        }
+
+        function clearTimer() {
+            if (_timer) { clearInterval(_timer); _timer = null; }
+        }
+
+        function copyPix() {
+            navigator.clipboard.writeText(PIX_CODE).then(() => {
+                const btn = document.querySelector('.co-copy-btn');
+                btn.textContent = 'Copiado!';
+                setTimeout(() => { btn.textContent = 'Copiar PIX'; }, 2000);
+            });
+        }
+
+        function confirmPayment() {
+            clearTimer();
+            showStep(3);
+            lucide.createIcons();
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
