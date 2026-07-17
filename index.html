@@ -540,13 +540,24 @@
         let _timer = null;
         const PIX_CODE = '00020126580014BR.GOV.BCB.PIX0136dd83dc6c-40c5-445e-989d-218cf3e58a5c520400005303986540534.905802BR592566.628.852 JAQUELINE MIRA6009SAO PAULO61080540900062250521ibKjz506A1UkA49a4cg5i63048A0C';
         const SEU_WHATSAPP = '55984461641'; // Ajuste se necessário
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpFOHhNDXWAueE01TP3b8z66qwhX2YTzxRM_UO8mzi-pZpPP6UI0SzNAUPAlQvwz2AuQ/exec';
 
         function openCheckout() {
             const overlay = document.getElementById('checkout-overlay');
+            const form = document.getElementById('co-form');
+            const progressFill = document.getElementById('co-progress-fill');
+            const timerLabel = document.querySelector('.co-timer-label');
+            const timerSeconds = document.getElementById('co-timer-seconds');
+            const paidBtn = document.getElementById('co-paid-btn');
+
             overlay.classList.add('co-visible');
             document.body.style.overflow = 'hidden';
             showStep(1);
-            document.getElementById('co-form').reset();
+            form.reset();
+            progressFill.style.width = '0%';
+            timerLabel.textContent = 'Preparando sua confirmação…';
+            timerSeconds.textContent = '';
+            paidBtn.disabled = true;
             clearTimer();
             lucide.createIcons();
         }
@@ -578,6 +589,22 @@
 
         function handleLeadSubmit(e) {
             e.preventDefault();
+
+            const nome = document.getElementById('co-nome').value.trim();
+            const whatsapp = document.getElementById('co-whatsapp').value.trim();
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    nome: nome,
+                    whatsapp: whatsapp,
+                    produto: 'Orçamento Familiar',
+                    status: 'Aguardando pagamento'
+                })
+            }).catch(() => {});
+
             showStep(2);
             const fill = document.getElementById('co-progress-fill');
             const secLbl = document.getElementById('co-timer-seconds');
